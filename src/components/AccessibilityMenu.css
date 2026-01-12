@@ -1,0 +1,73 @@
+.accessibility-menu {
+  position: fixed;
+  bottom: 100px;
+  right: 20px;
+  z-index: 1001;
+}
+
+.accessibility-toggle {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-size: 1.5rem;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s;
+}
+
+.accessibility-toggle:hover {
+  transform: scale(1.1);
+}
+
+.accessibility-options {
+  position: absolute;
+  bottom: 60px;
+  right: 0;
+  background-color: #ffffff;
+  border-radius: 8px;
+  padding: 1rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  min-width: 200px;
+  display: none;
+}
+
+.accessibility-menu:hover .accessibility-options {
+  display: block;
+}
+
+.accessibility-options h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #213547;
+  margin: 0 0 0.75rem 0;
+}
+
+.option-item {
+  margin-bottom: 0.75rem;
+}
+
+.option-item label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: #213547;
+}
+
+.option-item input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .accessibility-menu {
+    bottom: 90px;
+    right: 10px;
+  }
+}
+

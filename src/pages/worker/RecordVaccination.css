@@ -95,6 +95,18 @@
   gap: 2rem;
 }
 
+.offline-notice {
+  padding: 1rem;
+  background-color: #fef3c7;
+  color: #92400e;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+}
+
 .error-message,
 .success-message {
   padding: 1rem;

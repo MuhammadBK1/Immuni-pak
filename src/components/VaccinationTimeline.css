@@ -1,0 +1,165 @@
+.vaccination-timeline {
+  width: 100%;
+}
+
+.empty-timeline {
+  text-align: center;
+  color: #666;
+  padding: 2rem;
+}
+
+.timeline-container {
+  position: relative;
+  padding-left: 2rem;
+}
+
+.timeline-item {
+  position: relative;
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.timeline-item:last-child {
+  margin-bottom: 0;
+}
+
+.timeline-marker {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.marker-dot {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 1rem;
+  color: white;
+  z-index: 2;
+  position: relative;
+}
+
+.marker-dot.green {
+  background-color: #059669;
+}
+
+.marker-dot.orange {
+  background-color: #ea580c;
+}
+
+.marker-dot.gray {
+  background-color: #9ca3af;
+}
+
+.timeline-line {
+  width: 2px;
+  flex: 1;
+  min-height: 40px;
+  margin-top: 4px;
+}
+
+.timeline-line.green {
+  background-color: #059669;
+}
+
+.timeline-line.orange {
+  background-color: #ea580c;
+}
+
+.timeline-line.gray {
+  background-color: #9ca3af;
+}
+
+.timeline-content {
+  flex: 1;
+  background-color: #f9fafb;
+  border-radius: 8px;
+  padding: 1rem;
+  border: 1px solid #e0e0e0;
+}
+
+.timeline-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 0.5rem;
+  gap: 1rem;
+}
+
+.vaccine-name {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #213547;
+  margin: 0;
+  flex: 1;
+}
+
+.status-badge {
+  padding: 0.25rem 0.75rem;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.status-badge.completed {
+  background-color: #d1fae5;
+  color: #059669;
+}
+
+.status-badge.upcoming {
+  background-color: #fed7aa;
+  color: #ea580c;
+}
+
+.vaccine-description {
+  font-size: 0.85rem;
+  color: #666;
+  margin: 0 0 0.75rem 0;
+}
+
+.timeline-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.detail-row {
+  display: flex;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+}
+
+.detail-label {
+  font-weight: 500;
+  color: #666;
+}
+
+.detail-value {
+  color: #213547;
+}
+
+@media (max-width: 768px) {
+  .timeline-container {
+    padding-left: 1.5rem;
+  }
+
+  .marker-dot {
+    width: 28px;
+    height: 28px;
+    font-size: 0.9rem;
+  }
+
+  .timeline-header {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}
+

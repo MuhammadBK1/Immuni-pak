@@ -6,9 +6,9 @@ function BottomNavigation() {
   const location = useLocation();
 
   const navItems = [
-    { path: '/parent/patient-info', icon: '👤', label: 'Patient Info' },
-    { path: '/parent/vaccination-history', icon: '📋', label: 'Vaccination History' },
-    { path: '/parent/centers-nearby', icon: '📍', label: 'Centers Nearby' },
+    { path: '/parent/dashboard', icon: '📊', label: 'Dashboard' },
+    { path: '/parent/vaccination-history', icon: '📋', label: 'History' },
+    { path: '/parent/centers-nearby', icon: '📍', label: 'Centers' },
     { path: '/parent/chatbot', icon: '💬', label: 'Chatbot' },
   ];
 

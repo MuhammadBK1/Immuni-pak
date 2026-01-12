@@ -41,6 +41,8 @@ function WorkerDashboard() {
       navigate('/worker/record-vaccination');
     } else if (feature === 'reports') {
       navigate('/worker/reports');
+    } else if (feature === 'schedule') {
+      navigate('/worker/schedule');
     }
   };
 
@@ -179,6 +181,12 @@ function WorkerDashboard() {
               <h3>Record Vaccination</h3>
               <p>Record new vaccinations for patients</p>
               <button className="feature-button">Record Now →</button>
+            </div>
+            <div className="feature-card" onClick={() => handleFeatureClick('schedule')}>
+              <span className="feature-icon">📅</span>
+              <h3>Daily Schedule</h3>
+              <p>View today's vaccination visits and tasks</p>
+              <button className="feature-button">View Schedule →</button>
             </div>
             <div className="feature-card" onClick={() => handleFeatureClick('reports')}>
               <span className="feature-icon">📊</span>

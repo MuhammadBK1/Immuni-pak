@@ -9,9 +9,11 @@ function RoleSelection() {
   const handleRoleSelect = (role) => {
     login(role);
     if (role === 'parent') {
-      navigate('/parent/patient-info');
+      navigate('/parent/dashboard');
     } else if (role === 'worker') {
       navigate('/worker/dashboard');
+    } else if (role === 'supervisor') {
+      navigate('/supervisor/dashboard');
     }
   };
 
@@ -50,6 +52,20 @@ function RoleSelection() {
               onClick={() => handleRoleSelect('worker')}
             >
               Login as Worker
+            </button>
+          </div>
+
+          <div className="role-card">
+            <div className="role-icon">👔</div>
+            <h2 className="role-title">Supervisor Portal</h2>
+            <p className="role-description">
+              Monitor vaccination campaigns and manage workers
+            </p>
+            <button 
+              className="role-button"
+              onClick={() => handleRoleSelect('supervisor')}
+            >
+              Login as Supervisor
             </button>
           </div>
         </div>

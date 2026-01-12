@@ -89,6 +89,7 @@ function Reports() {
 
   const completionRate = stats ? ((stats.completedVaccinations / (stats.completedVaccinations + stats.upcomingVaccinations)) * 100).toFixed(1) : 0;
   const polioRate = stats ? ((stats.polioVaccinations / stats.totalPatients) * 100).toFixed(1) : 0;
+  const todayRate = stats ? ((stats.vaccinatedToday / stats.totalPatients) * 100).toFixed(1) : 0;
 
   return (
     <div className="reports-page">
@@ -146,7 +147,7 @@ function Reports() {
                 <h3>Vaccinated Today</h3>
               </div>
               <p className="stat-value">{stats?.vaccinatedToday || 0}</p>
-              <p className="stat-description">Vaccinations recorded today</p>
+              <p className="stat-description">{todayRate}% of total patients</p>
             </div>
 
             <div className="stat-card">

@@ -372,6 +372,151 @@ class ApiService {
       }, 300);
     });
   }
+
+  // Supervisor-specific endpoints
+  async getSupervisorStats() {
+    // In production: return this.request('/supervisor/stats');
+    return new Promise((resolve) => {
+      setTimeout(() => {
+        resolve({
+          totalVaccinations: 1250,
+          completed: 980,
+          pending: 180,
+          missed: 90,
+          totalWorkers: 25,
+          activeWorkers: 20,
+          totalPatients: 450,
+          todayVaccinations: 45,
+          thisWeekVaccinations: 280,
+          thisMonthVaccinations: 1120,
+          completionRate: 78.4,
+          polioVaccinations: 890,
+        });
+      }, 500);
+    });
+  }
+
+  async getAllWorkers() {
+    // In production: return this.request('/supervisor/workers');
+    return new Promise((resolve) => {
+      setTimeout(() => {
+        resolve([
+          {
+            id: 1,
+            name: 'Dr. Sarah Khan',
+            email: 'sarah.khan@immunipak.pk',
+            phone: '+92 300 1111111',
+            assignedArea: 'Gulshan-e-Iqbal',
+            totalPatients: 45,
+            completedToday: 8,
+            pendingVisits: 12,
+            completionRate: 85.5,
+            lastActive: '2024-04-15T10:30:00',
+            status: 'active',
+            location: { lat: 24.9207, lng: 67.0651 },
+          },
+          {
+            id: 2,
+            name: 'Dr. Ahmed Hassan',
+            email: 'ahmed.hassan@immunipak.pk',
+            phone: '+92 300 2222222',
+            assignedArea: 'Bahria Town',
+            totalPatients: 38,
+            completedToday: 6,
+            pendingVisits: 8,
+            completionRate: 78.9,
+            lastActive: '2024-04-15T09:15:00',
+            status: 'active',
+            location: { lat: 24.8007, lng: 67.1011 },
+          },
+          {
+            id: 3,
+            name: 'Dr. Fatima Ali',
+            email: 'fatima.ali@immunipak.pk',
+            phone: '+92 300 3333333',
+            assignedArea: 'Clifton',
+            totalPatients: 52,
+            completedToday: 10,
+            pendingVisits: 15,
+            completionRate: 92.3,
+            lastActive: '2024-04-15T11:00:00',
+            status: 'active',
+            location: { lat: 24.8000, lng: 67.0300 },
+          },
+          {
+            id: 4,
+            name: 'Dr. Zain Malik',
+            email: 'zain.malik@immunipak.pk',
+            phone: '+92 300 4444444',
+            assignedArea: 'Defence',
+            totalPatients: 42,
+            completedToday: 5,
+            pendingVisits: 10,
+            completionRate: 71.4,
+            lastActive: '2024-04-15T08:45:00',
+            status: 'active',
+            location: { lat: 24.8500, lng: 67.0400 },
+          },
+          {
+            id: 5,
+            name: 'Dr. Ayesha Sheikh',
+            email: 'ayesha.sheikh@immunipak.pk',
+            phone: '+92 300 5555555',
+            assignedArea: 'PECHS',
+            totalPatients: 35,
+            completedToday: 4,
+            pendingVisits: 7,
+            completionRate: 68.6,
+            lastActive: '2024-04-14T16:20:00',
+            status: 'inactive',
+            location: { lat: 24.8700, lng: 67.0500 },
+          },
+        ]);
+      }, 500);
+    });
+  }
+
+  async getSupervisorReports(dateRange = 'month') {
+    // In production: return this.request(`/supervisor/reports?range=${dateRange}`);
+    return new Promise((resolve) => {
+      setTimeout(() => {
+        resolve({
+          dailyData: [
+            { date: '2024-04-01', completed: 35, pending: 12, missed: 3 },
+            { date: '2024-04-02', completed: 42, pending: 8, missed: 2 },
+            { date: '2024-04-03', completed: 38, pending: 15, missed: 5 },
+            { date: '2024-04-04', completed: 45, pending: 10, missed: 2 },
+            { date: '2024-04-05', completed: 40, pending: 12, missed: 4 },
+            { date: '2024-04-06', completed: 48, pending: 7, missed: 1 },
+            { date: '2024-04-07', completed: 35, pending: 18, missed: 6 },
+          ],
+          workerPerformance: [
+            { workerId: 1, workerName: 'Dr. Sarah Khan', completed: 85, target: 100 },
+            { workerId: 2, workerName: 'Dr. Ahmed Hassan', completed: 78, target: 100 },
+            { workerId: 3, workerName: 'Dr. Fatima Ali', completed: 92, target: 100 },
+            { workerId: 4, workerName: 'Dr. Zain Malik', completed: 71, target: 100 },
+            { workerId: 5, workerName: 'Dr. Ayesha Sheikh', completed: 68, target: 100 },
+          ],
+          areaStats: [
+            { area: 'Gulshan-e-Iqbal', completed: 185, pending: 45, missed: 12 },
+            { area: 'Bahria Town', completed: 152, pending: 38, missed: 15 },
+            { area: 'Clifton', completed: 198, pending: 52, missed: 8 },
+            { area: 'Defence', completed: 142, pending: 42, missed: 18 },
+            { area: 'PECHS', completed: 128, pending: 35, missed: 22 },
+          ],
+        });
+      }, 500);
+    });
+  }
+
+  async sendAlertToWorker(workerId, message) {
+    // In production: return this.request(`/supervisor/workers/${workerId}/alert`, { method: 'POST', body: JSON.stringify({ message }) });
+    return new Promise((resolve) => {
+      setTimeout(() => {
+        resolve({ success: true, message: 'Alert sent successfully' });
+      }, 500);
+    });
+  }
 }
 
 export default new ApiService();

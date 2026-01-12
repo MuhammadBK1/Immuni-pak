@@ -7,9 +7,9 @@ function WorkerBottomNavigation() {
 
   const navItems = [
     { path: '/worker/dashboard', icon: '📊', label: 'Dashboard' },
+    { path: '/worker/schedule', icon: '📅', label: 'Schedule' },
     { path: '/worker/patients', icon: '📋', label: 'Patients' },
-    { path: '/worker/record-vaccination', icon: '💉', label: 'Record' },
-    { path: '/worker/reports', icon: '📈', label: 'Reports' },
+    { path: '/worker/qr-scanner', icon: '📷', label: 'QR Scan' },
   ];
 
   const isActive = (path) => {

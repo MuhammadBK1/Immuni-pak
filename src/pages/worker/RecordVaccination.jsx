@@ -2,6 +2,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { useState, useEffect } from 'react';
 import apiService from '../../services/api';
+import offlineService from '../../services/offlineService';
 import './RecordVaccination.css';
 
 function RecordVaccination() {
@@ -26,9 +27,21 @@ function RecordVaccination() {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState(null);
   const [success, setSuccess] = useState(false);
+  const [isOffline, setIsOffline] = useState(!navigator.onLine);
 
   useEffect(() => {
     loadData();
+    
+    const handleOnline = () => setIsOffline(false);
+    const handleOffline = () => setIsOffline(true);
+    
+    window.addEventListener('online', handleOnline);
+    window.addEventListener('offline', handleOffline);
+    
+    return () => {
+      window.removeEventListener('online', handleOnline);
+      window.removeEventListener('offline', handleOffline);
+    };
   }, []);
 
   useEffect(() => {
@@ -96,11 +109,23 @@ function RecordVaccination() {
 
     try {
       setSubmitting(true);
-      await apiService.recordVaccination(formData.patientId, formData);
-      setSuccess(true);
-      setTimeout(() => {
-        navigate('/worker/patients');
-      }, 2000);
+      
+      if (isOffline) {
+        // Store locally when offline
+        offlineService.storeLocally(`vaccination_${Date.now()}`, formData);
+        offlineService.addToSyncQueue('recordVaccination', formData);
+        setSuccess(true);
+        setError(null);
+        setTimeout(() => {
+          navigate('/worker/patients');
+        }, 2000);
+      } else {
+        await apiService.recordVaccination(formData.patientId, formData);
+        setSuccess(true);
+        setTimeout(() => {
+          navigate('/worker/patients');
+        }, 2000);
+      }
     } catch (err) {
       setError('Failed to record vaccination. Please try again.');
       console.error('Error recording vaccination:', err);
@@ -145,6 +170,13 @@ function RecordVaccination() {
 
         {!loading && (
           <form onSubmit={handleSubmit} className="vaccination-form">
+            {isOffline && (
+              <div className="offline-notice">
+                <span>📴</span>
+                <span>You are offline. Data will be saved locally and synced when online.</span>
+              </div>
+            )}
+
             {error && (
               <div className="error-message">
                 <span>⚠️</span>
@@ -155,7 +187,11 @@ function RecordVaccination() {
             {success && (
               <div className="success-message">
                 <span>✅</span>
-                <span>Vaccination recorded successfully! Redirecting...</span>
+                <span>
+                  {isOffline 
+                    ? 'Vaccination saved locally! Will sync when online. Redirecting...'
+                    : 'Vaccination recorded successfully! Redirecting...'}
+                </span>
               </div>
             )}
 

@@ -2,18 +2,30 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { useState, useEffect } from 'react';
 import apiService from '../../services/api';
+import { downloadCertificate } from '../../utils/pdfGenerator';
 import './VaccinationHistory.css';
 
 function VaccinationHistory() {
   const navigate = useNavigate();
   const { logout } = useAuth();
   const [vaccinations, setVaccinations] = useState([]);
+  const [patientInfo, setPatientInfo] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
   useEffect(() => {
     loadVaccinations();
+    loadPatientInfo();
   }, []);
+
+  const loadPatientInfo = async () => {
+    try {
+      const data = await apiService.getPatientInfo(1);
+      setPatientInfo(data);
+    } catch (err) {
+      console.error('Error loading patient info:', err);
+    }
+  };
 
   const loadVaccinations = async () => {
     try {
@@ -155,6 +167,17 @@ function VaccinationHistory() {
                     <span className="detail-value">{vaccination.status}</span>
                   </div>
                 </div>
+                {vaccination.status === 'Completed' && (
+                  <div className="record-actions">
+                    <button
+                      className="download-certificate-button"
+                      onClick={() => downloadCertificate(vaccination, patientInfo)}
+                    >
+                      <span>📄</span>
+                      <span>Download Certificate</span>
+                    </button>
+                  </div>
+                )}
               </div>
             ))}
           </div>

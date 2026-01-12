@@ -1,0 +1,13 @@
+.supervisor-portal {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #f5f5f5;
+  padding-bottom: 80px;
+}
+
+.supervisor-portal-content {
+  flex: 1;
+  overflow-y: auto;
+}
+
