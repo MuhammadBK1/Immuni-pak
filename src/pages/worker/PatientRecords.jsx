@@ -11,6 +11,7 @@ function PatientRecords() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [searchQuery, setSearchQuery] = useState('');
+  const [expandedPatientId, setExpandedPatientId] = useState(null);
 
   useEffect(() => {
     loadPatients();
@@ -42,8 +43,12 @@ function PatientRecords() {
     navigate('/');
   };
 
-  const handleViewPatient = (patientId) => {
-    navigate(`/worker/patient/${patientId}`);
+  const handleViewDetails = (patientId) => {
+    if (expandedPatientId === patientId) {
+      setExpandedPatientId(null);
+    } else {
+      setExpandedPatientId(patientId);
+    }
   };
 
   const getStatusColor = (status) => {
@@ -116,76 +121,85 @@ function PatientRecords() {
                 <p>No patients found.</p>
               </div>
             ) : (
-              patients.map((patient) => (
-                <div key={patient.id} className="patient-card">
-                  <div className="patient-info">
-                    <div className="patient-header">
-                      <h3 className="patient-name">{patient.name}</h3>
-                      <span className={`status-badge ${getStatusColor(patient.vaccinationStatus)}`}>
-                        {patient.vaccinationStatus}
-                      </span>
-                    </div>
-                    <div className="patient-details">
-                      <div className="detail-row">
-                        <span className="detail-label">Date of Birth:</span>
-                        <span className="detail-value">
-                          {new Date(patient.dateOfBirth).toLocaleDateString('en-US', {
-                            month: 'short',
-                            day: 'numeric',
-                            year: 'numeric',
-                          })}
+              patients.map((patient) => {
+                const isExpanded = expandedPatientId === patient.id;
+                return (
+                  <div key={patient.id} className={`patient-card ${isExpanded ? 'expanded' : ''}`}>
+                    <div className="patient-info">
+                      <div className="patient-header">
+                        <h3 className="patient-name">{patient.name}</h3>
+                        <span className={`status-badge ${getStatusColor(patient.vaccinationStatus)}`}>
+                          {patient.vaccinationStatus}
                         </span>
                       </div>
-                      <div className="detail-row">
-                        <span className="detail-label">Gender:</span>
-                        <span className="detail-value">{patient.gender}</span>
+                      
+                      <div className="patient-basic-info">
+                        <div className="detail-row">
+                          <span className="detail-label">Parent/Guardian:</span>
+                          <span className="detail-value">{patient.parentName}</span>
+                        </div>
+                        <div className="detail-row">
+                          <span className="detail-label">Contact:</span>
+                          <span className="detail-value">{patient.contact}</span>
+                        </div>
                       </div>
-                      <div className="detail-row">
-                        <span className="detail-label">Parent/Guardian:</span>
-                        <span className="detail-value">{patient.parentName}</span>
-                      </div>
-                      <div className="detail-row">
-                        <span className="detail-label">Contact:</span>
-                        <span className="detail-value">{patient.contact}</span>
-                      </div>
-                      <div className="detail-row">
-                        <span className="detail-label">Address:</span>
-                        <span className="detail-value">{patient.address}</span>
-                      </div>
-                      <div className="detail-row">
-                        <span className="detail-label">Last Vaccination:</span>
-                        <span className="detail-value">
-                          {patient.lastVaccination
-                            ? new Date(patient.lastVaccination).toLocaleDateString('en-US', {
+
+                      {isExpanded && (
+                        <div className="patient-details-expanded">
+                          <div className="detail-row">
+                            <span className="detail-label">Date of Birth:</span>
+                            <span className="detail-value">
+                              {new Date(patient.dateOfBirth).toLocaleDateString('en-US', {
                                 month: 'short',
                                 day: 'numeric',
                                 year: 'numeric',
-                              })
-                            : 'None'}
-                        </span>
-                      </div>
-                      <div className="detail-row">
-                        <span className="detail-label">Total Vaccinations:</span>
-                        <span className="detail-value">{patient.totalVaccinations}</span>
-                      </div>
+                              })}
+                            </span>
+                          </div>
+                          <div className="detail-row">
+                            <span className="detail-label">Gender:</span>
+                            <span className="detail-value">{patient.gender}</span>
+                          </div>
+                          <div className="detail-row">
+                            <span className="detail-label">Address:</span>
+                            <span className="detail-value">{patient.address}</span>
+                          </div>
+                          <div className="detail-row">
+                            <span className="detail-label">Last Vaccination:</span>
+                            <span className="detail-value">
+                              {patient.lastVaccination
+                                ? new Date(patient.lastVaccination).toLocaleDateString('en-US', {
+                                    month: 'short',
+                                    day: 'numeric',
+                                    year: 'numeric',
+                                  })
+                                : 'None'}
+                            </span>
+                          </div>
+                          <div className="detail-row">
+                            <span className="detail-label">Total Vaccinations:</span>
+                            <span className="detail-value">{patient.totalVaccinations}</span>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                    <div className="patient-actions">
+                      <button
+                        className="view-button"
+                        onClick={() => handleViewDetails(patient.id)}
+                      >
+                        {isExpanded ? 'Hide Details' : 'View Details'}
+                      </button>
+                      <button
+                        className="vaccinate-button"
+                        onClick={() => navigate(`/worker/record-vaccination?patientId=${patient.id}`)}
+                      >
+                        Record Vaccination
+                      </button>
                     </div>
                   </div>
-                  <div className="patient-actions">
-                    <button
-                      className="view-button"
-                      onClick={() => handleViewPatient(patient.id)}
-                    >
-                      View Details
-                    </button>
-                    <button
-                      className="vaccinate-button"
-                      onClick={() => navigate(`/worker/record-vaccination?patientId=${patient.id}`)}
-                    >
-                      Record Vaccination
-                    </button>
-                  </div>
-                </div>
-              ))
+                );
+              })
             )}
           </div>
         )}

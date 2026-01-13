@@ -9,7 +9,7 @@ function WorkerBottomNavigation() {
     { path: '/worker/dashboard', icon: '📊', label: 'Dashboard' },
     { path: '/worker/schedule', icon: '📅', label: 'Schedule' },
     { path: '/worker/patients', icon: '📋', label: 'Patients' },
-    { path: '/worker/qr-scanner', icon: '📷', label: 'QR Scan' },
+    { path: '/worker/centers-nearby', icon: '📍', label: 'Centers' },
   ];
 
   const isActive = (path) => {

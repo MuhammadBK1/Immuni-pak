@@ -173,9 +173,15 @@ function CentersNearby() {
     return (
       <div className="centers-nearby-page">
         <div className="page-header">
-          <div className="page-title">
-            <span className="title-icon">📍</span>
-            <h1>Centers Nearby</h1>
+          <div className="header-left">
+            <button className="back-button" onClick={() => navigate('/parent/dashboard')}>
+              <span className="back-icon">←</span>
+              <span>Back</span>
+            </button>
+            <div className="page-title">
+              <span className="title-icon">📍</span>
+              <h1>Centers Nearby</h1>
+            </div>
           </div>
           <button className="logout-button" onClick={handleLogout}>
             <span>Logout</span>
@@ -194,9 +200,15 @@ function CentersNearby() {
     return (
       <div className="centers-nearby-page">
         <div className="page-header">
-          <div className="page-title">
-            <span className="title-icon">📍</span>
-            <h1>Centers Nearby</h1>
+          <div className="header-left">
+            <button className="back-button" onClick={() => navigate('/parent/dashboard')}>
+              <span className="back-icon">←</span>
+              <span>Back</span>
+            </button>
+            <div className="page-title">
+              <span className="title-icon">📍</span>
+              <h1>Centers Nearby</h1>
+            </div>
           </div>
           <button className="logout-button" onClick={handleLogout}>
             <span>Logout</span>
@@ -215,9 +227,15 @@ function CentersNearby() {
     return (
       <div className="centers-nearby-page">
         <div className="page-header">
-          <div className="page-title">
-            <span className="title-icon">📍</span>
-            <h1>Centers Nearby</h1>
+          <div className="header-left">
+            <button className="back-button" onClick={() => navigate('/parent/dashboard')}>
+              <span className="back-icon">←</span>
+              <span>Back</span>
+            </button>
+            <div className="page-title">
+              <span className="title-icon">📍</span>
+              <h1>Centers Nearby</h1>
+            </div>
           </div>
           <button className="logout-button" onClick={handleLogout}>
             <span>Logout</span>
@@ -234,9 +252,15 @@ function CentersNearby() {
   return (
     <div className="centers-nearby-page">
       <div className="page-header">
-        <div className="page-title">
-          <span className="title-icon">📍</span>
-          <h1>Centers Nearby</h1>
+        <div className="header-left">
+          <button className="back-button" onClick={() => navigate('/parent/dashboard')}>
+            <span className="back-icon">←</span>
+            <span>Back</span>
+          </button>
+          <div className="page-title">
+            <span className="title-icon">📍</span>
+            <h1>Centers Nearby</h1>
+          </div>
         </div>
         <button className="logout-button" onClick={handleLogout}>
           <span>Logout</span>
